@@ -10,10 +10,48 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://clipnexx.github.io/" />
   <meta property="og:image" content="https://clipnexx.github.io/posters/vsl2.jpg" />
+  <meta name="theme-color" content="#070B10" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root, [data-theme="amber"] {
+    :root, [data-theme="cyan"] {
+      --bg: #070b10;
+      --surface: #0d151f;
+      --surface-2: #121e2c;
+      --border: #1c2e40;
+      --text: #f2f8fa;
+      --muted: #93abb8;
+      --accent: #28e8f8;
+      --accent-2: #1e6bff;
+      --accent-ink: #061017;
+      --accent-soft: rgba(40, 232, 248, 0.13);
+      --accent-glow: rgba(40, 232, 248, 0.28);
+      --hero-glow: radial-gradient(circle at 76% 32%, rgba(40, 232, 248, 0.16), transparent 44%), radial-gradient(circle at 18% 18%, rgba(30, 107, 255, 0.15), transparent 42%);
+      --reel-glow: radial-gradient(circle at center, #0b2633 0%, #06090d 85%);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(40, 232, 248, 0.08);
+    }
+
+    [data-theme="cyan-light"] {
+      --bg: #effbfc;
+      --surface: #ffffff;
+      --surface-2: #e1f6f9;
+      --border: #bce6ec;
+      --text: #0a131a;
+      --muted: #496473;
+      --accent: #007b91;
+      --accent-2: #1e6bff;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(0, 123, 145, 0.11);
+      --accent-glow: rgba(0, 123, 145, 0.22);
+      --hero-glow: radial-gradient(circle at 80% 25%, rgba(40, 232, 248, 0.28), transparent 48%), radial-gradient(circle at 15% 15%, rgba(30, 107, 255, 0.1), transparent 40%);
+      --reel-glow: radial-gradient(circle at center, #dff6f9 0%, #b8e3eb 100%);
+      --shadow: 0 18px 40px rgba(7, 45, 58, 0.1);
+    }
+
+    [data-theme="amber"] {
       --bg: #110d0c;
       --surface: #1b1513;
       --surface-2: #241c19;
@@ -21,37 +59,13 @@
       --text: #faf3ea;
       --muted: #b8a395;
       --accent: #ffa818;
+      --accent-2: #e47017;
       --accent-ink: #110d0c;
       --accent-soft: rgba(255, 168, 24, 0.14);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    [data-theme="obsidian"] {
-      --bg: #0b0d0e;
-      --surface: #131719;
-      --surface-2: #1a2023;
-      --border: #252d31;
-      --text: #f3f6f4;
-      --muted: #98a4aa;
-      --accent: #b7ff43;
-      --accent-ink: #0b0d0e;
-      --accent-soft: rgba(183, 255, 67, 0.12);
-    }
-
-    [data-theme="minimal"] {
-      --bg: #f6f6f3;
-      --surface: #ffffff;
-      --surface-2: #eeede8;
-      --border: #dcdcd6;
-      --text: #141413;
-      --muted: #5b5b56;
-      --accent: #1d4ed8;
-      --accent-ink: #ffffff;
-      --accent-soft: rgba(29, 78, 216, 0.1);
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --accent-glow: rgba(255, 168, 24, 0.24);
+      --hero-glow: radial-gradient(circle at 75% 30%, rgba(255, 168, 24, 0.11), transparent 44%);
+      --reel-glow: radial-gradient(circle at center, #241a12 0%, #090707 85%);
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
     }
 
     html { scroll-behavior: smooth; }
@@ -89,8 +103,9 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.06em; font-size: 14px; }
     .brand-mark {
       width: 30px; height: 30px; border-radius: 9px;
-      background: var(--accent); color: var(--accent-ink);
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent-2) 55%, var(--accent))); color: var(--accent-ink);
       display: grid; place-items: center; font-weight: 900; font-size: 13px;
+      box-shadow: 0 0 18px var(--accent-glow);
     }
     .nav { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--muted); }
     .nav a:hover { color: var(--text); }
@@ -118,11 +133,15 @@
       white-space: nowrap;
     }
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-ink);
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
+    }
     .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
 
     /* Hero */
-    .hero { padding: 52px 0 46px; }
+    .hero { padding: 52px 0 46px; background-image: var(--hero-glow); }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.02fr 1fr;
@@ -143,7 +162,13 @@
       letter-spacing: -0.025em;
       font-weight: 800;
     }
-    .italic-accent { color: var(--accent); font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .italic-accent {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      text-shadow: 0 0 28px var(--accent-glow);
+    }
     .hero-desc {
       margin-top: 16px;
       font-size: 15px;
@@ -165,10 +190,10 @@
     /* Hero Intro Player Card */
     .intro-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), 0 0 36px -12px var(--accent-glow);
     }
     .intro-media {
       position: relative;
@@ -247,9 +272,30 @@
     .tier-label strong.accent { color: var(--accent); }
 
     /* Grids */
-    .grid-tier1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .grid-tier2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .tier2-wrap { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .grid-short {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-long {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card-media.aspect-short { aspect-ratio: 9 / 16; }
+    .card-media.aspect-long { aspect-ratio: 16 / 9; }
+    .showcase-block + .showcase-block {
+      margin-top: 52px;
+      padding-top: 44px;
+      border-top: 1px solid var(--border);
+    }
+    .block-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .block-title { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+    .block-meta { font-size: 12px; font-family: var(--mono); color: var(--muted); }
 
     /* Cards */
     .card {
@@ -281,7 +327,7 @@
       width: auto; height: 100%; object-fit: contain;
     }
     .card-media.vertical {
-      background: radial-gradient(circle at center, #1b2218 0%, #070808 85%);
+      background: var(--reel-glow);
     }
     .card:hover .card-media img { transform: scale(1.03); }
     .rank-chip, .dur-chip {
@@ -407,19 +453,21 @@
     /* Responsive */
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .grid-tier2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-short { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-long { grid-template-columns: 1fr; }
       .craft-grid { grid-template-columns: 1fr; }
       .nav { display: none; }
     }
     @media (max-width: 600px) {
       .hero { padding: 34px 0 36px; }
-      .grid-tier1, .grid-tier2 { grid-template-columns: 1fr; }
+      .grid-short { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .grid-long { grid-template-columns: 1fr; gap: 16px; }
       .contact-box { padding: 20px; }
       .modal-dialog { padding: 14px; }
     }
   </style>
 </head>
-<body data-theme="amber">
+<body data-theme="cyan">
 
   <!-- Sticky Topbar -->
   <header class="topbar">
@@ -430,21 +478,22 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Featured Work</a>
+        <a href="#short-form">Short-Form</a>
+        <a href="#long-form">Long-Form</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
         <div class="theme-pills" role="group" aria-label="Switch color theme">
-          <button class="theme-dot active" data-theme-pick="amber" title="Amber Editorial">
+          <button class="theme-dot active" data-theme-pick="cyan" title="Intro Studio (Cyan Dark)">
+            <span style="background:#28e8f8"></span>
+          </button>
+          <button class="theme-dot" data-theme-pick="cyan-light" title="Intro Daylight (Aqua Light)">
+            <span style="background:#9ef4fc;border:1px solid #007b91"></span>
+          </button>
+          <button class="theme-dot" data-theme-pick="amber" title="Amber Editorial">
             <span style="background:#ffa818"></span>
-          </button>
-          <button class="theme-dot" data-theme-pick="obsidian" title="Obsidian Lime">
-            <span style="background:#b7ff43"></span>
-          </button>
-          <button class="theme-dot" data-theme-pick="minimal" title="Minimal Light">
-            <span style="background:#1d4ed8"></span>
           </button>
         </div>
         <a href="#contact" class="btn btn-primary">Work With Me</a>
@@ -508,38 +557,46 @@
       </div>
     </section>
 
-    <!-- Work Section -->
+    <!-- Work Section: 1st Short-Form (9:16), 2nd Long-Form (16:9) -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Selected Work · Best First</div>
-            <h2>Portfolio Showcase</h2>
+            <div class="eyebrow">Portfolio Showcase</div>
+            <h2>Selected Work</h2>
           </div>
 
-          <div class="filters" role="tablist" aria-label="Filter projects by niche">
+          <div class="filters" role="tablist" aria-label="Filter projects by category">
             <button class="filter-btn active" data-filter="all">All (7)</button>
             <button class="filter-btn" data-filter="real-estate">Real Estate (3)</button>
             <button class="filter-btn" data-filter="vsl">VSL / Ads (4)</button>
             <button class="filter-btn" data-filter="youtube">YouTube &amp; Podcast (1)</button>
-            <button class="filter-btn" data-filter="short-form">Short-Form 9:16 (1)</button>
+            <button class="filter-btn" data-filter="creator">Creator Reels (1)</button>
           </div>
         </div>
 
-        <div id="tier1-wrap">
-          <div class="tier-label">
-            <strong class="accent">Tier 1 · Flagship Work</strong>
-            <span>Click any video to play with audio</span>
+        <!-- 1. Short-Form Content (9:16) -->
+        <div id="short-form" class="showcase-block">
+          <div class="block-head">
+            <div>
+              <div class="eyebrow">01 · Vertical Reels &amp; Shorts</div>
+              <h3 class="block-title">Short-Form Content (9:16)</h3>
+            </div>
+            <span class="block-meta">Instagram Reels · YouTube Shorts · TikTok</span>
           </div>
-          <div id="tier1-grid" class="grid-tier1"></div>
+          <div id="short-grid" class="grid-short"></div>
         </div>
 
-        <div id="tier2-wrap" class="tier2-wrap">
-          <div class="tier-label">
-            <strong>Tier 2 · More Strong Edits</strong>
-            <span>Supporting range &amp; styles</span>
+        <!-- 2. Long-Form Content (16:9) -->
+        <div id="long-form" class="showcase-block">
+          <div class="block-head">
+            <div>
+              <div class="eyebrow">02 · Widescreen Edits</div>
+              <h3 class="block-title">Long-Form Content (16:9)</h3>
+            </div>
+            <span class="block-meta">VSLs · YouTube · Podcasts · Best First</span>
           </div>
-          <div id="tier2-grid" class="grid-tier2"></div>
+          <div id="long-grid" class="grid-long"></div>
         </div>
       </div>
     </section>
@@ -624,11 +681,44 @@
     };
 
     const PORTFOLIO = [
+      // --- SHORT-FORM (9:16) ---
+      {
+        id: 're-reel',
+        kind: 'short',
+        rank: '#01',
+        kicker: 'Short-Form · 9:16 Reel',
+        title: 'Real Estate Agent Reel & Virtual Staging',
+        niche: 'Real Estate · Reel',
+        tags: ['real-estate'],
+        format: '9:16',
+        duration: '0:25',
+        src: 'videos/real-estate-reel.mp4',
+        poster: 'posters/real-estate-reel.jpg',
+        summary: 'Vertical 9:16 Realtor reel featuring a clean hook, property location card (7 Garfield St), interior walkthrough, and smooth empty-to-furnished virtual staging reveal.',
+        chips: ['9:16 Vertical', '0:25 Full Cut', 'Real Estate', 'Virtual Staging']
+      },
+      {
+        id: 'free',
+        kind: 'short',
+        rank: '#02',
+        kicker: 'Short-Form · 9:16 Reel',
+        title: 'Freelancing Tips — Neon Motion Reel',
+        niche: 'Creator · Motion Reel',
+        tags: ['creator'],
+        format: '9:16',
+        duration: '0:43',
+        src: 'videos/freelance-reel.mp4',
+        poster: 'posters/freelance-reel.jpg',
+        summary: 'Vertical talking-head reel packed with dark-neon motion graphics, glowing silhouette animations, Fiverr/Upwork visual trees, and crisp light diagram cutaways.',
+        chips: ['9:16 Vertical', '0:43 Full Cut', 'Motion Graphics']
+      },
+
+      // --- LONG-FORM (16:9) — Best First ---
       {
         id: 'vsl2',
-        tier: 1,
+        kind: 'long',
         rank: '#01',
-        kicker: '#01 · Flagship VSL',
+        kicker: 'Long-Form · #01 Flagship VSL',
         title: 'Real Estate Brokerage VSL',
         niche: 'Real Estate · VSL',
         tags: ['real-estate', 'vsl'],
@@ -641,9 +731,9 @@
       },
       {
         id: 'vsl1',
-        tier: 1,
+        kind: 'long',
         rank: '#02',
-        kicker: '#02 · Cinema VSL (0:35 Preview)',
+        kicker: 'Long-Form · Cinema VSL (0:35 Preview)',
         title: 'AI Automation Long-Form VSL',
         niche: 'AI / Tech · VSL',
         tags: ['vsl'],
@@ -656,9 +746,9 @@
       },
       {
         id: 'podcast',
-        tier: 1,
+        kind: 'long',
         rank: '#03',
-        kicker: '#03 · YouTube & Podcast',
+        kicker: 'Long-Form · YouTube & Podcast',
         title: 'Podcast Multi-Cam Highlight',
         niche: 'YouTube · Podcast',
         tags: ['youtube'],
@@ -670,41 +760,10 @@
         chips: ['16:9', '0:40 Full Cut', 'Behind-Head Text', 'Podcast']
       },
       {
-        id: 're',
-        tier: 1,
-        rank: '#04',
-        kicker: '#04 · Real Estate Reels',
-        title: 'Real Estate Reels Showcase',
-        niche: 'Real Estate · Reels',
-        tags: ['real-estate'],
-        format: '16:9',
-        duration: '0:30',
-        src: 'videos/real-estate.mp4',
-        poster: 'posters/real-estate.jpg',
-        summary: 'Packaged 30-second Real Estate editing showcase featuring agent hooks, location overlays (7 Garfield St), interior walkthroughs, and custom cover presentation.',
-        chips: ['16:9 Wrapper', '0:30 Showcase', 'Real Estate']
-      },
-      {
-        id: 'free',
-        tier: 2,
-        rank: '#05',
-        kicker: '#05 · Short-Form 9:16',
-        title: 'Freelancing Tips — Neon Motion Reel',
-        niche: 'Short-Form · 9:16',
-        tags: ['short-form'],
-        format: '9:16',
-        duration: '0:43',
-        vertical: true,
-        src: 'videos/freelance-reel.mp4',
-        poster: 'posters/freelance-reel.jpg',
-        summary: 'Vertical 9:16 talking-head reel with dark-neon motion graphics, glowing silhouette animations, Fiverr/Upwork visual trees, and crisp light diagram cutaways.',
-        chips: ['9:16 Vertical', '0:43 Full Cut', 'Motion Graphics']
-      },
-      {
         id: 'vsldf',
-        tier: 2,
-        rank: '#06',
-        kicker: '#06 · Property Scaling VSL',
+        kind: 'long',
+        rank: '#04',
+        kicker: 'Long-Form · Property Scaling VSL',
         title: 'Real Estate Scaling VSL (Blue Stage)',
         niche: 'Real Estate · VSL',
         tags: ['real-estate', 'vsl'],
@@ -717,9 +776,9 @@
       },
       {
         id: 'facevsl',
-        tier: 2,
-        rank: '#07',
-        kicker: '#07 · Faceless VSL (0:35 Preview)',
+        kind: 'long',
+        rank: '#05',
+        kicker: 'Long-Form · Faceless VSL (0:35 Preview)',
         title: 'Faceless Trading / Finance VSL',
         niche: 'Finance · Faceless VSL',
         tags: ['vsl'],
@@ -732,15 +791,19 @@
       }
     ];
 
-    // Theme switching
+    // Theme switching (v2 key resets old default to match My Intro cyan palette)
     const themeBtns = document.querySelectorAll('[data-theme-pick]');
-    const savedTheme = localStorage.getItem('clipnexx_theme');
+    const savedTheme = localStorage.getItem('clipnexx_theme_v2');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     function applyTheme(t) {
       document.body.setAttribute('data-theme', t);
-      localStorage.setItem('clipnexx_theme', t);
+      localStorage.setItem('clipnexx_theme_v2', t);
+      if (themeMeta) {
+        themeMeta.setAttribute('content', t === 'cyan-light' ? '#effbfc' : t === 'amber' ? '#110d0c' : '#070b10');
+      }
       themeBtns.forEach(b => b.classList.toggle('active', b.dataset.themePick === t));
     }
-    if (savedTheme && ['amber', 'obsidian', 'minimal'].includes(savedTheme)) applyTheme(savedTheme);
+    if (savedTheme && ['cyan', 'cyan-light', 'amber'].includes(savedTheme)) applyTheme(savedTheme);
     themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
 
     // Contact links (rendered only when configured)
@@ -770,19 +833,20 @@
       introMedia.innerHTML = `<video src="videos/intro.mp4" poster="posters/intro.jpg" controls autoplay playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"></video>`;
     });
 
-    // Portfolio Rendering
-    const tier1Grid = document.getElementById('tier1-grid');
-    const tier2Grid = document.getElementById('tier2-grid');
-    const tier1Wrap = document.getElementById('tier1-wrap');
-    const tier2Wrap = document.getElementById('tier2-wrap');
+    // Portfolio Rendering (1st: Short-Form 9:16, 2nd: Long-Form 16:9)
+    const shortGrid = document.getElementById('short-grid');
+    const longGrid = document.getElementById('long-grid');
+    const shortSection = document.getElementById('short-form');
+    const longSection = document.getElementById('long-form');
     let activeFilter = 'all';
 
     function makeCard(item) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'card';
+      const aspectClass = item.kind === 'short' ? 'aspect-short' : 'aspect-long';
       btn.innerHTML = `
-        <div class="card-media ${item.vertical ? 'vertical' : ''}">
+        <div class="card-media ${aspectClass}">
           <img src="${item.poster}" alt="${item.title}" loading="lazy" />
           <span class="rank-chip">${item.rank}</span>
           <span class="dur-chip">${item.duration}</span>
@@ -809,17 +873,19 @@
       const filtered = activeFilter === 'all'
         ? PORTFOLIO
         : PORTFOLIO.filter(p => p.tags.includes(activeFilter));
-      const t1 = filtered.filter(p => p.tier === 1);
-      const t2 = filtered.filter(p => p.tier === 2);
+      const shorts = filtered.filter(p => p.kind === 'short');
+      const longs = filtered.filter(p => p.kind === 'long');
 
-      tier1Wrap.style.display = t1.length ? '' : 'none';
-      tier2Wrap.style.display = t2.length ? '' : 'none';
-      tier2Wrap.className = t1.length ? 'tier2-wrap' : '';
+      shortSection.style.display = shorts.length ? '' : 'none';
+      longSection.style.display = longs.length ? '' : 'none';
+      longSection.style.borderTop = shorts.length ? '' : 'none';
+      longSection.style.marginTop = shorts.length ? '' : '0';
+      longSection.style.paddingTop = shorts.length ? '' : '0';
 
-      tier1Grid.innerHTML = '';
-      tier2Grid.innerHTML = '';
-      t1.forEach(item => tier1Grid.appendChild(makeCard(item)));
-      t2.forEach(item => tier2Grid.appendChild(makeCard(item)));
+      shortGrid.innerHTML = '';
+      longGrid.innerHTML = '';
+      shorts.forEach(item => shortGrid.appendChild(makeCard(item)));
+      longs.forEach(item => longGrid.appendChild(makeCard(item)));
 
       document.querySelectorAll('.filter-btn').forEach(b =>
         b.classList.toggle('active', b.dataset.filter === activeFilter)
