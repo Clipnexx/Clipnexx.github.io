@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince · Clipnexx — Video Editing Portfolio</title>
+  <meta name="description" content="High-retention VSLs, Real Estate campaigns, Podcast / YouTube edits, and short-form Reels by Prince (Clipnexx)." />
+  <meta property="og:title" content="Prince · Clipnexx — Video Editing Portfolio" />
+  <meta property="og:description" content="Watch featured VSLs, Real Estate reels, Podcast / YouTube edits, and motion graphics." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clipnexx.github.io/" />
+  <meta property="og:image" content="https://clipnexx.github.io/posters/vsl2.jpg" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root, [data-theme="amber"] {
+      --bg: #110d0c;
+      --surface: #1b1513;
+      --surface-2: #241c19;
+      --border: #362923;
+      --text: #faf3ea;
+      --muted: #b8a395;
+      --accent: #ffa818;
+      --accent-ink: #110d0c;
+      --accent-soft: rgba(255, 168, 24, 0.14);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="obsidian"] {
+      --bg: #0b0d0e;
+      --surface: #131719;
+      --surface-2: #1a2023;
+      --border: #252d31;
+      --text: #f3f6f4;
+      --muted: #98a4aa;
+      --accent: #b7ff43;
+      --accent-ink: #0b0d0e;
+      --accent-soft: rgba(183, 255, 67, 0.12);
+    }
+
+    [data-theme="minimal"] {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-2: #eeede8;
+      --border: #dcdcd6;
+      --text: #141413;
+      --muted: #5b5b56;
+      --accent: #1d4ed8;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 240ms ease, color 240ms ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    img, video { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.06em; font-size: 14px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--accent); color: var(--accent-ink);
+      display: grid; place-items: center; font-weight: 900; font-size: 13px;
+    }
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 13px; color: var(--muted); }
+    .nav a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .theme-pills {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .theme-dot {
+      width: 22px; height: 22px; border-radius: 999px;
+      border: 2px solid transparent;
+      display: grid; place-items: center;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .theme-dot.active { border-color: var(--text); transform: scale(1.08); }
+    .theme-dot span { width: 12px; height: 12px; border-radius: 999px; display: block; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px;
+      transition: opacity 160ms ease, transform 160ms ease, border-color 160ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 52px 0 46px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); }
+    h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    .italic-accent { color: var(--accent); font-family: var(--serif); font-style: italic; font-weight: 400; }
+    .hero-desc {
+      margin-top: 16px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.65;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .hero-stats {
+      margin-top: 30px; padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      max-width: 440px;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; color: var(--text); }
+    .stat-num.accent { color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Hero Intro Player Card */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .intro-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    .intro-media video, .intro-media img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .play-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.52) 100%);
+      transition: background 180ms ease;
+      cursor: pointer;
+    }
+    .play-overlay:hover { background: rgba(0,0,0,0.34); }
+    .play-circle {
+      width: 62px; height: 62px; border-radius: 999px;
+      background: rgba(0,0,0,0.62); border: 2px solid rgba(255,255,255,0.9);
+      color: #fff; display: grid; place-items: center;
+      transition: transform 180ms ease;
+    }
+    .play-overlay:hover .play-circle { transform: scale(1.08); }
+    .chip-tl, .chip-tr {
+      position: absolute; top: 12px;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      pointer-events: none;
+    }
+    .chip-tl { left: 12px; background: var(--accent); color: var(--accent-ink); }
+    .chip-tr { right: 12px; background: rgba(0,0,0,0.72); color: #fff; font-family: var(--mono); font-weight: 500; }
+    .intro-meta {
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .intro-title { font-size: 14px; font-weight: 700; }
+    .intro-sub { font-size: 12px; color: var(--muted); }
+    .intro-tag { font-size: 12px; font-family: var(--mono); color: var(--accent); font-weight: 600; flex-shrink: 0; }
+
+    /* Sections */
+    .section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+
+    /* Filters */
+    .filters {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-btn {
+      font-size: 12px; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+    .tier-label {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted); margin-bottom: 12px;
+    }
+    .tier-label strong { color: var(--text); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+    .tier-label strong.accent { color: var(--accent); }
+
+    /* Grids */
+    .grid-tier1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-tier2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .tier2-wrap { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      text-align: left;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .card-media {
+      position: relative;
+      background: #0a0a0a;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-media.vertical img {
+      width: auto; height: 100%; object-fit: contain;
+    }
+    .card-media.vertical {
+      background: radial-gradient(circle at center, #1b2218 0%, #070808 85%);
+    }
+    .card:hover .card-media img { transform: scale(1.03); }
+    .rank-chip, .dur-chip {
+      position: absolute; top: 10px;
+      font-size: 12px; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(0,0,0,0.74); color: #fff;
+      pointer-events: none;
+    }
+    .rank-chip { left: 10px; }
+    .dur-chip { right: 10px; font-family: var(--mono); font-weight: 500; }
+    .card-play {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      background: rgba(0,0,0,0.14);
+      transition: background 180ms ease;
+    }
+    .card:hover .card-play { background: rgba(0,0,0,0.3); }
+    .card-play-btn {
+      width: 48px; height: 48px; border-radius: 999px;
+      background: rgba(0,0,0,0.68); border: 1.5px solid rgba(255,255,255,0.88);
+      color: #fff; display: grid; place-items: center;
+      transition: transform 180ms ease;
+    }
+    .card:hover .card-play-btn { transform: scale(1.1); }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .card-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px;
+    }
+    .card-niche { color: var(--accent); font-weight: 600; }
+    .card-fmt { color: var(--muted); font-family: var(--mono); }
+    .card-title { font-size: 15px; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+    .card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+
+    /* Craft / Process */
+    .craft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .craft-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .craft-num { font-size: 12px; font-family: var(--mono); color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .craft-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .craft-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Contact Card */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 20px;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-line {
+      margin-top: 24px; padding-bottom: 36px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 13px; font-weight: 700;
+      padding: 10px 18px; border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none;
+      transition: all 220ms ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-kicker { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    .modal-title { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .modal-close {
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; flex-shrink: 0;
+    }
+    .modal-close:hover { border-color: var(--accent); }
+    .modal-video-wrap {
+      width: 100%;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-video-wrap video {
+      width: 100%;
+      max-height: 66vh;
+      background: #000;
+    }
+    .modal-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta-chip {
+      font-size: 12px; font-family: var(--mono);
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .grid-tier2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .craft-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 34px 0 36px; }
+      .grid-tier1, .grid-tier2 { grid-template-columns: 1fr; }
+      .contact-box { padding: 20px; }
+      .modal-dialog { padding: 14px; }
+    }
+  </style>
+</head>
+<body data-theme="amber">
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">P</span>
+        <span>PRINCE · CLIPNEXX</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Featured Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-pills" role="group" aria-label="Switch color theme">
+          <button class="theme-dot active" data-theme-pick="amber" title="Amber Editorial">
+            <span style="background:#ffa818"></span>
+          </button>
+          <button class="theme-dot" data-theme-pick="obsidian" title="Obsidian Lime">
+            <span style="background:#b7ff43"></span>
+          </button>
+          <button class="theme-dot" data-theme-pick="minimal" title="Minimal Light">
+            <span style="background:#1d4ed8"></span>
+          </button>
+        </div>
+        <a href="#contact" class="btn btn-primary">Work With Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with Inline Playable Intro Video -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Available for VSL, YouTube &amp; Reels Clients
+          </div>
+          <h1>Video edits that turn attention into <span class="italic-accent">revenue.</span></h1>
+          <p class="hero-desc">
+            High-retention VSLs, Real Estate campaigns, Podcast / YouTube edits, and punchy vertical Reels — built with clean motion graphics and custom sound design.
+          </p>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-primary">Watch Portfolio ↓</a>
+            <button type="button" class="btn btn-secondary" id="copy-link-top">Copy Share Link</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num accent">7</div>
+              <div class="stat-label">Featured edits</div>
+            </div>
+            <div>
+              <div class="stat-num">16:9 + 9:16</div>
+              <div class="stat-label">All formats</div>
+            </div>
+            <div>
+              <div class="stat-num">48 hrs</div>
+              <div class="stat-label">Avg turnaround</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Playable Hero Intro -->
+        <div class="intro-card">
+          <div class="intro-media" id="intro-media">
+            <img src="posters/intro.jpg" alt="My Intro — Prince, Video Editor" />
+            <button type="button" class="play-overlay" id="play-intro-btn" aria-label="Play intro video">
+              <span class="chip-tl">Start Here · Intro</span>
+              <span class="chip-tr">0:43</span>
+              <span class="play-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="intro-meta">
+            <div>
+              <div class="intro-title">Hi, I'm Prince — Intro &amp; Skills</div>
+              <div class="intro-sub">Tap play to watch right here with audio</div>
+            </div>
+            <span class="intro-tag">16:9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Selected Work · Best First</div>
+            <h2>Portfolio Showcase</h2>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Filter projects by niche">
+            <button class="filter-btn active" data-filter="all">All (7)</button>
+            <button class="filter-btn" data-filter="real-estate">Real Estate (3)</button>
+            <button class="filter-btn" data-filter="vsl">VSL / Ads (4)</button>
+            <button class="filter-btn" data-filter="youtube">YouTube &amp; Podcast (1)</button>
+            <button class="filter-btn" data-filter="short-form">Short-Form 9:16 (1)</button>
+          </div>
+        </div>
+
+        <div id="tier1-wrap">
+          <div class="tier-label">
+            <strong class="accent">Tier 1 · Flagship Work</strong>
+            <span>Click any video to play with audio</span>
+          </div>
+          <div id="tier1-grid" class="grid-tier1"></div>
+        </div>
+
+        <div id="tier2-wrap" class="tier2-wrap">
+          <div class="tier-label">
+            <strong>Tier 2 · More Strong Edits</strong>
+            <span>Supporting range &amp; styles</span>
+          </div>
+          <div id="tier2-grid" class="grid-tier2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Craft</div>
+            <h2>What Goes Into Every Edit</h2>
+          </div>
+        </div>
+        <div class="craft-grid">
+          <div class="craft-card">
+            <div class="craft-num">01 · RETENTION</div>
+            <div class="craft-title">Hook-First Pacing</div>
+            <p class="craft-text">Engineered first 3 seconds, zero dead air, and intentional pattern interrupts tuned for Reels, Shorts, VSLs, and YouTube.</p>
+          </div>
+          <div class="craft-card">
+            <div class="craft-num">02 · MOTION GRAPHICS</div>
+            <div class="craft-title">Clean Visual Storytelling</div>
+            <p class="craft-text">Custom UI callouts, behind-subject titles, animated checklists, property badges, and cohesive color grading.</p>
+          </div>
+          <div class="craft-card">
+            <div class="craft-num">03 · AUDIO</div>
+            <div class="craft-title">Layered Sound Design</div>
+            <p class="craft-text">Crisp voice mastering paired with subtle risers, hits, clicks, and whooshes that elevate every cut without clutter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow">Let's Work Together</div>
+            <h2 style="margin-top:6px;">Have raw footage? Let's turn it into your best edit.</h2>
+            <p class="hero-desc" style="margin-top:8px;max-width:560px;">
+              Share this page with your team or reach out directly for VSLs, Real Estate reels, Podcast highlights, and YouTube edits.
+            </p>
+          </div>
+          <div class="contact-actions" id="contact-buttons">
+            <button type="button" class="btn btn-primary" id="copy-link-bottom">Copy Portfolio Link</button>
+          </div>
+        </div>
+
+        <div class="footer-line">
+          <span>© 2026 Prince · Clipnexx</span>
+          <span>Live portfolio hosted on GitHub Pages</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video Lightbox Modal -->
+  <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="modal-kicker"></div>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close">Close ✕</button>
+      </div>
+      <div class="modal-video-wrap" id="modal-video-wrap"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-chips" id="modal-chips"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Link copied!</div>
+
+  <script>
+    // Easy contact config — fill these in anytime to show live buttons automatically
+    const CONTACT = {
+      email: '',      // e.g. 'hello@yourdomain.com'
+      instagram: '',  // e.g. 'https://instagram.com/yourhandle'
+      whatsapp: ''    // e.g. 'https://wa.me/919999999999'
+    };
+
+    const PORTFOLIO = [
+      {
+        id: 'vsl2',
+        tier: 1,
+        rank: '#01',
+        kicker: '#01 · Flagship VSL',
+        title: 'Real Estate Brokerage VSL',
+        niche: 'Real Estate · VSL',
+        tags: ['real-estate', 'vsl'],
+        format: '16:9',
+        duration: '0:57',
+        src: 'videos/vsl2.mp4',
+        poster: 'posters/vsl2.jpg',
+        summary: 'Warm tungsten studio speaker paired with amber-gold guarantee calendars, "24/7 Digital Salesperson" flow diagrams, and high-converting VSL pacing.',
+        chips: ['16:9', '0:57 Full Cut', 'Motion Graphics', 'Real Estate']
+      },
+      {
+        id: 'vsl1',
+        tier: 1,
+        rank: '#02',
+        kicker: '#02 · Cinema VSL (0:35 Preview)',
+        title: 'AI Automation Long-Form VSL',
+        niche: 'AI / Tech · VSL',
+        tags: ['vsl'],
+        format: '16:9',
+        duration: '0:35 / 5:00',
+        src: 'videos/vsl1-preview.mp4',
+        poster: 'posters/vsl1-preview.jpg',
+        summary: 'Dark-studio executive VSL featuring animated flip-clock backdrop, frosted emerald pill callouts, and sharp audio polish. Showing the opening 35s preview (full 5:00 available on request).',
+        chips: ['16:9', '0:35 Preview', 'Full: 5:00', 'AI Automation']
+      },
+      {
+        id: 'podcast',
+        tier: 1,
+        rank: '#03',
+        kicker: '#03 · YouTube & Podcast',
+        title: 'Podcast Multi-Cam Highlight',
+        niche: 'YouTube · Podcast',
+        tags: ['youtube'],
+        format: '16:9',
+        duration: '0:40',
+        src: 'videos/podcast.mp4',
+        poster: 'posters/podcast.jpg',
+        summary: 'High-energy podcast cut with giant behind-subject typography ("CRAZY EVENT"), crisp dual-cam split-screen framing, B-roll event cuts, and minimal serif captions.',
+        chips: ['16:9', '0:40 Full Cut', 'Behind-Head Text', 'Podcast']
+      },
+      {
+        id: 're',
+        tier: 1,
+        rank: '#04',
+        kicker: '#04 · Real Estate Reels',
+        title: 'Real Estate Reels Showcase',
+        niche: 'Real Estate · Reels',
+        tags: ['real-estate'],
+        format: '16:9',
+        duration: '0:30',
+        src: 'videos/real-estate.mp4',
+        poster: 'posters/real-estate.jpg',
+        summary: 'Packaged 30-second Real Estate editing showcase featuring agent hooks, location overlays (7 Garfield St), interior walkthroughs, and custom cover presentation.',
+        chips: ['16:9 Wrapper', '0:30 Showcase', 'Real Estate']
+      },
+      {
+        id: 'free',
+        tier: 2,
+        rank: '#05',
+        kicker: '#05 · Short-Form 9:16',
+        title: 'Freelancing Tips — Neon Motion Reel',
+        niche: 'Short-Form · 9:16',
+        tags: ['short-form'],
+        format: '9:16',
+        duration: '0:43',
+        vertical: true,
+        src: 'videos/freelance-reel.mp4',
+        poster: 'posters/freelance-reel.jpg',
+        summary: 'Vertical 9:16 talking-head reel with dark-neon motion graphics, glowing silhouette animations, Fiverr/Upwork visual trees, and crisp light diagram cutaways.',
+        chips: ['9:16 Vertical', '0:43 Full Cut', 'Motion Graphics']
+      },
+      {
+        id: 'vsldf',
+        tier: 2,
+        rank: '#06',
+        kicker: '#06 · Property Scaling VSL',
+        title: 'Real Estate Scaling VSL (Blue Stage)',
+        niche: 'Real Estate · VSL',
+        tags: ['real-estate', 'vsl'],
+        format: '16:9',
+        duration: '0:48',
+        src: 'videos/vsldf.mp4',
+        poster: 'posters/vsldf.jpg',
+        summary: 'Bright electric-blue checklist UI ("One Unit → Multiple Properties"), circular cutout speaker transitions, and crisp studio talking-head pacing.',
+        chips: ['16:9', '0:48 Full Cut', 'Blue-Stage UI', 'Real Estate']
+      },
+      {
+        id: 'facevsl',
+        tier: 2,
+        rank: '#07',
+        kicker: '#07 · Faceless VSL (0:35 Preview)',
+        title: 'Faceless Trading / Finance VSL',
+        niche: 'Finance · Faceless VSL',
+        tags: ['vsl'],
+        format: '16:9',
+        duration: '0:35 / 4:31',
+        src: 'videos/faceless-vsl-preview.mp4',
+        poster: 'posters/faceless-vsl-preview.jpg',
+        summary: 'Warm-orange faceless motion-graphics VSL featuring animated checklists, product mockups, and bold stat callouts. Showing the opening 35s preview (full 4:31 available on request).',
+        chips: ['16:9', '0:35 Preview', 'Full: 4:31', 'Finance']
+      }
+    ];
+
+    // Theme switching
+    const themeBtns = document.querySelectorAll('[data-theme-pick]');
+    const savedTheme = localStorage.getItem('clipnexx_theme');
+    function applyTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      localStorage.setItem('clipnexx_theme', t);
+      themeBtns.forEach(b => b.classList.toggle('active', b.dataset.themePick === t));
+    }
+    if (savedTheme && ['amber', 'obsidian', 'minimal'].includes(savedTheme)) applyTheme(savedTheme);
+    themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
+
+    // Contact links (rendered only when configured)
+    const contactWrap = document.getElementById('contact-buttons');
+    if (CONTACT.whatsapp) {
+      const a = document.createElement('a');
+      a.href = CONTACT.whatsapp; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'btn btn-primary'; a.textContent = 'WhatsApp';
+      contactWrap.prepend(a);
+    }
+    if (CONTACT.instagram) {
+      const a = document.createElement('a');
+      a.href = CONTACT.instagram; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'btn btn-secondary'; a.textContent = 'Instagram';
+      contactWrap.appendChild(a);
+    }
+    if (CONTACT.email) {
+      const a = document.createElement('a');
+      a.href = 'mailto:' + CONTACT.email;
+      a.className = 'btn btn-secondary'; a.textContent = 'Email Me';
+      contactWrap.appendChild(a);
+    }
+
+    // Inline Hero Intro Video playback
+    const introMedia = document.getElementById('intro-media');
+    document.getElementById('play-intro-btn').addEventListener('click', () => {
+      introMedia.innerHTML = `<video src="videos/intro.mp4" poster="posters/intro.jpg" controls autoplay playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"></video>`;
+    });
+
+    // Portfolio Rendering
+    const tier1Grid = document.getElementById('tier1-grid');
+    const tier2Grid = document.getElementById('tier2-grid');
+    const tier1Wrap = document.getElementById('tier1-wrap');
+    const tier2Wrap = document.getElementById('tier2-wrap');
+    let activeFilter = 'all';
+
+    function makeCard(item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card';
+      btn.innerHTML = `
+        <div class="card-media ${item.vertical ? 'vertical' : ''}">
+          <img src="${item.poster}" alt="${item.title}" loading="lazy" />
+          <span class="rank-chip">${item.rank}</span>
+          <span class="dur-chip">${item.duration}</span>
+          <div class="card-play">
+            <span class="card-play-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta-row">
+            <span class="card-niche">${item.niche}</span>
+            <span class="card-fmt">${item.format}</span>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <p class="card-desc">${item.summary}</p>
+        </div>
+      `;
+      btn.addEventListener('click', () => openModal(item));
+      return btn;
+    }
+
+    function render() {
+      const filtered = activeFilter === 'all'
+        ? PORTFOLIO
+        : PORTFOLIO.filter(p => p.tags.includes(activeFilter));
+      const t1 = filtered.filter(p => p.tier === 1);
+      const t2 = filtered.filter(p => p.tier === 2);
+
+      tier1Wrap.style.display = t1.length ? '' : 'none';
+      tier2Wrap.style.display = t2.length ? '' : 'none';
+      tier2Wrap.className = t1.length ? 'tier2-wrap' : '';
+
+      tier1Grid.innerHTML = '';
+      tier2Grid.innerHTML = '';
+      t1.forEach(item => tier1Grid.appendChild(makeCard(item)));
+      t2.forEach(item => tier2Grid.appendChild(makeCard(item)));
+
+      document.querySelectorAll('.filter-btn').forEach(b =>
+        b.classList.toggle('active', b.dataset.filter === activeFilter)
+      );
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(b =>
+      b.addEventListener('click', () => { activeFilter = b.dataset.filter; render(); })
+    );
+
+    // Lightbox Video Modal
+    const modal = document.getElementById('video-modal');
+    const modalWrap = document.getElementById('modal-video-wrap');
+    function openModal(item) {
+      document.getElementById('modal-kicker').textContent = item.kicker;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.summary;
+      document.getElementById('modal-chips').innerHTML = item.chips
+        .map(c => `<span class="meta-chip">${c}</span>`).join('');
+      modalWrap.innerHTML = `<video src="${item.src}" poster="${item.poster}" controls autoplay playsinline preload="auto"></video>`;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modalWrap.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // Copy shareable link
+    const toast = document.getElementById('toast');
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard?.writeText(url).then(() => {
+        toast.textContent = 'Portfolio link copied!';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }).catch(() => {
+        toast.textContent = url;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      });
+    }
+    document.getElementById('copy-link-top').addEventListener('click', copyLink);
+    document.getElementById('copy-link-bottom').addEventListener('click', copyLink);
+
+    render();
+  </script>
+</body>
+</html>
